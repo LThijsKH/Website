@@ -100,17 +100,46 @@ def format_shutter(val):
         return None
 
 
-def format_date(date_str):
+def parse_photo_date(date_str):
+    if not date_str:
+        return None
+
+    value = str(date_str).strip()
+
     try:
-        dt = datetime.strptime(
-            date_str,
+        return datetime.strptime(
+            value,
             "%Y:%m:%d %H:%M:%S"
         )
+    except ValueError:
+        pass
 
-        return dt.strftime("%B %Y")
+    cleaned = value
+    if len(cleaned) >= 6 and cleaned[-6] in "+-" and cleaned[-3] == ":":
+        cleaned = cleaned[:-6]
+    elif len(cleaned) >= 3 and cleaned[-3] in "+-":
+        cleaned = cleaned[:-3]
 
-    except:
-        return ""
+    if "." in cleaned:
+        date_part, fractional = cleaned.rsplit(".", 1)
+        if fractional.isdigit():
+            cleaned = date_part
+
+    for fmt in (
+        "%Y:%m:%d %H:%M:%S",
+        "%Y-%m-%d %H:%M:%S",
+    ):
+        try:
+            return datetime.strptime(cleaned, fmt)
+        except ValueError:
+            pass
+
+    return None
+
+
+def format_date(date_str):
+    dt = parse_photo_date(date_str)
+    return dt.strftime("%B %Y") if dt else ""
 
 
 def get_image_dimensions(data):
@@ -230,14 +259,19 @@ def get_exif_data(image_path):
             except:
                 pass
 
-        out["date"] = (
+        raw_date = (
             data.get("DateTimeOriginal")
             or data.get("CreateDate")
         )
 
-        out["date_formatted"] = format_date(
-            out["date"]
-        )
+        parsed_date = parse_photo_date(raw_date)
+        if parsed_date:
+            out["date"] = parsed_date.strftime(
+                "%Y:%m:%d %H:%M:%S"
+            )
+            out["date_formatted"] = format_date(
+                out["date"]
+            )
 
         out.update(
             get_image_dimensions(data)
@@ -270,10 +304,9 @@ def load_existing():
 
             return sorted(
                 data,
-                key=lambda img: datetime.strptime(
-                    img["date"],
-                    "%Y:%m:%d %H:%M:%S"
-                ) if img.get("date") else datetime.min,
+                key=lambda img: parse_photo_date(
+                    img.get("date")
+                ) or datetime.min,
                 reverse=True
             )
 
@@ -286,10 +319,9 @@ def save(data):
 
     data = sorted(
         data,
-        key=lambda img: datetime.strptime(
-            img["date"],
-            "%Y:%m:%d %H:%M:%S"
-        ) if img.get("date") else datetime.min,
+        key=lambda img: parse_photo_date(
+            img.get("date")
+        ) or datetime.min,
         reverse=True
     )
 
