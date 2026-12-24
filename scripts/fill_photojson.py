@@ -162,6 +162,10 @@ def get_image_dimensions(data):
         width = int(width)
         height = int(height)
 
+        # EXIF orientations 5-8 are rotated 90 degrees
+        if data.get("Orientation") in (5, 6, 7, 8):
+            width, height = height, width
+
         return {
             "width": width,
             "height": height,

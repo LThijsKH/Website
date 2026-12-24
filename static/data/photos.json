@@ -32,7 +32,7 @@
       "medium": "img/photos/statue-medium.webp",
       "full": "img/photos/statue-full.webp"
     },
-    "alt": "Many statues of faces with one light up by a ray of sunlight.",
+    "alt": "Many statues of faces with one lit up by a ray of sunlight.",
     "location": "Kyoto, Japan",
     "coords": "35.03120,135.66118",
     "camera": "NIKON D5300",
@@ -176,7 +176,7 @@
       "medium": "img/photos/japanese-stop-sign-medium.webp",
       "full": "img/photos/japanese-stop-sign-full.webp"
     },
-    "alt": "A stop sign",
+    "alt": "A Japanese no-entry sign with a smaller sign below exempting bicycles",
     "location": "Osaka, Japan",
     "camera": "NIKON D5300",
     "lens": "AF-S DX VR Nikkor 18-55mm f/3.5-5.6G II",
@@ -187,10 +187,10 @@
     "date": "2026:08:06 17:17:15",
     "date_formatted": "August 2026",
     "coords": "34.72793,135.53081",
-    "width": 6000,
-    "height": 4000,
-    "aspect_ratio": 1.5,
-    "orientation": "horizontal"
+    "width": 4000,
+    "height": 6000,
+    "aspect_ratio": 0.6667,
+    "orientation": "vertical"
   },
   {
     "slug": "beer-barrel",
