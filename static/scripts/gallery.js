@@ -39,7 +39,7 @@ function showView(index) {
   );
 
   if (index === -1) {
-    window.location.href = "/photos"
+    window.location.href = document.documentElement.lang === "fr" ? "/fr/photos/" : "/photos/"
     return
   }
   
